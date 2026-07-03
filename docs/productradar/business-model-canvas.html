@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProductRadar — Business Model Canvas</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0c0c0f;
+      color: #f4f4f5;
+      min-height: 100vh;
+      padding: 1.5rem;
+    }
+    header {
+      max-width: 1400px;
+      margin: 0 auto 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    h1 { font-size: 1.5rem; }
+    h1 span { color: #818cf8; }
+    .subtitle { color: #a1a1aa; font-size: 0.875rem; margin-top: 0.25rem; }
+    .actions { display: flex; gap: 0.5rem; }
+    button {
+      background: #16161a;
+      border: 1px solid #27272a;
+      color: #f4f4f5;
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      font-size: 0.875rem;
+    }
+    button:hover { border-color: #6366f1; }
+    button.primary { background: #6366f1; border-color: #6366f1; }
+    button.primary:hover { background: #4f46e5; }
+    .canvas {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.5rem;
+    }
+    .block {
+      border-radius: 0.75rem;
+      padding: 1rem;
+      border: 1px solid;
+      min-height: 180px;
+      cursor: pointer;
+      transition: box-shadow 0.2s;
+    }
+    .block:hover { box-shadow: 0 0 20px rgba(99,102,241,0.1); }
+    .block.editing { outline: 2px solid #6366f1; cursor: default; }
+    .block h3 { font-size: 0.8rem; font-weight: 600; margin-bottom: 0.25rem; }
+    .block .sub { font-size: 0.7rem; color: #a1a1aa; margin-bottom: 0.75rem; }
+    .block .content {
+      font-size: 0.8rem;
+      line-height: 1.5;
+      white-space: pre-line;
+      color: #e4e4e7;
+    }
+    .block textarea {
+      width: 100%;
+      min-height: 140px;
+      background: #0c0c0f;
+      border: 1px solid #27272a;
+      border-radius: 0.5rem;
+      color: #f4f4f5;
+      padding: 0.75rem;
+      font-size: 0.8rem;
+      font-family: inherit;
+      line-height: 1.5;
+      resize: vertical;
+    }
+    .block textarea:focus { outline: 2px solid #6366f1; }
+    .span-2 { grid-row: span 2; }
+    .bottom { grid-column: span 5; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+    .c-partners { border-color: #3b82f630; background: #3b82f608; }
+    .c-activities { border-color: #a855f730; background: #a855f708; }
+    .c-resources { border-color: #a855f730; background: #a855f708; }
+    .c-value { border-color: #6366f130; background: #6366f108; }
+    .c-relationships { border-color: #22c55e30; background: #22c55e08; }
+    .c-channels { border-color: #22c55e30; background: #22c55e08; }
+    .c-segments { border-color: #eab30830; background: #eab30808; }
+    .c-costs { border-color: #ef444430; background: #ef444408; }
+    .c-revenue { border-color: #10b98130; background: #10b98108; }
+    footer { text-align: center; color: #71717a; font-size: 0.75rem; margin-top: 1.5rem; }
+    @media (max-width: 900px) {
+      .canvas { grid-template-columns: 1fr; }
+      .span-2 { grid-row: span 1; }
+      .bottom { grid-column: span 1; grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Product<span>Radar</span> — Business Model Canvas</h1>
+      <p class="subtitle">BuilderRadar + Customer Voice AI · Klicken zum Bearbeiten</p>
+    </div>
+    <div class="actions">
+      <button onclick="resetCanvas()">Reset</button>
+      <button onclick="exportCanvas()">Export JSON</button>
+      <button class="primary" onclick="saveCanvas()">Speichern</button>
+    </div>
+  </header>
+
+  <div class="canvas" id="canvas"></div>
+
+  <footer>Alexander Osterwalder · Business Model Canvas · ProductRadar 2026</footer>
+
+  <script>
+    const BLOCKS = [
+      { id: "partners", title: "Key Partners", sub: "Wer hilft uns?", cls: "c-partners span-2", span2: true,
+        default: "• OpenAI (AI Engine)\n• Apple iTunes RSS (App Store)\n• Reddit API\n• Vercel + Supabase\n• Stripe (Payments)\n• Resend (Weekly Reports)\n• Zendesk/Intercom (später)" },
+      { id: "activities", title: "Key Activities", sub: "Was müssen wir gut machen?", cls: "c-activities",
+        default: "• Feedback-Sync & AI-Analyse\n• Community-DB pflegen\n• Launch-Pläne generieren\n• Weekly Reports\n• Product Development\n• PLG Marketing" },
+      { id: "value", title: "Value Propositions", sub: "Welchen Wert liefern wir?", cls: "c-value span-2", span2: true,
+        default: "Find users. Listen. Build what matters.\n\n• Erste Nutzer finden (Launch)\n• Wissen was bauen (Voice)\n• Eine Plattform: Launch → PMF\n• Günstiger als Productboard\n• KI sagt WAS tun — nicht nur Daten\n\nTagline: Die einzige Plattform von Launch bis Product-Market Fit." },
+      { id: "relationships", title: "Customer Relationships", sub: "Wie interagieren wir?", cls: "c-relationships",
+        default: "• Self-Service (PLG)\n• Weekly Email Reports\n• In-App Insights\n• Build-in-public\n• Community (Discord)\n• Personal Onboarding (Business)" },
+      { id: "segments", title: "Customer Segments", sub: "Für wen?", cls: "c-segments span-2", span2: true,
+        default: "Primär:\n• SaaS Startups (1-20 MA)\n• Solo Founder / Indie Hacker\n• App-Entwickler\n• AI Builder\n\nSekundär:\n• Product Manager (kleine Teams)\n• Agencies (Business Tier)" },
+      { id: "resources", title: "Key Resources", sub: "Welche Assets?", cls: "c-resources",
+        default: "• AI Pipeline (GPT-4o-mini)\n• Community DB (30+)\n• Zwei MVPs (Codebase)\n• Feedback-Dataset (Moat)\n• Brand: ProductRadar\n• Founder/Team" },
+      { id: "channels", title: "Channels", sub: "Wie erreichen wir Kunden?", cls: "c-channels",
+        default: "• Product Hunt Launch\n• r/SaaS, r/indiehackers\n• Twitter #buildinpublic\n• SEO\n• Indie Hackers\n• Word of Mouth\n• Integration Marketplaces" },
+    ];
+
+    const BOTTOM = [
+      { id: "costs", title: "Cost Structure", sub: "Hauptkosten", cls: "c-costs",
+        default: "Fix: ~€85/Mo\n(Vercel, Supabase, Tools)\n\nVariabel:\n• ~€0.02/Feedback\n• ~€0.35/Launch-Analyse\n• Bei 500 Users: ~€500-1000/Mo\n\nBreak-even: 5 Pro-Kunden" },
+      { id: "revenue", title: "Revenue Streams", sub: "Wie verdienen wir?", cls: "c-revenue",
+        default: "Freemium SaaS:\n\n• Free: €0\n  1 Launch + 100 Voice/Mo\n\n• Pro: €29/Mo\n  Unbegrenzt beide Module\n\n• Business: €59/Mo\n  5 Projekte, Team, Export\n\nZiel J1: ~€5.530 MRR\n(150 Pro + 20 Business)" },
+    ];
+
+    const STORAGE_KEY = "productradar_bmc";
+    let contents = {};
+    let editing = null;
+
+    function load() {
+      try {
+        const s = localStorage.getItem(STORAGE_KEY);
+        if (s) contents = JSON.parse(s);
+      } catch {}
+      BLOCKS.forEach(b => { if (!contents[b.id]) contents[b.id] = b.default; });
+      BOTTOM.forEach(b => { if (!contents[b.id]) contents[b.id] = b.default; });
+    }
+
+    function render() {
+      const canvas = document.getElementById("canvas");
+      canvas.innerHTML = "";
+
+      BLOCKS.forEach(b => {
+        const el = document.createElement("div");
+        el.className = `block ${b.cls}${editing === b.id ? " editing" : ""}`;
+        el.onclick = () => { if (editing !== b.id) startEdit(b.id); };
+        el.innerHTML = editing === b.id
+          ? `<h3>${b.title}</h3><p class="sub">${b.sub}</p><textarea id="ta-${b.id}" onclick="event.stopPropagation()">${contents[b.id]}</textarea>`
+          : `<h3>${b.title}</h3><p class="sub">${b.sub}</p><div class="content">${contents[b.id]}</div>`;
+        canvas.appendChild(el);
+      });
+
+      const bottom = document.createElement("div");
+      bottom.className = "bottom";
+      BOTTOM.forEach(b => {
+        const el = document.createElement("div");
+        el.className = `block ${b.cls}${editing === b.id ? " editing" : ""}`;
+        el.onclick = () => { if (editing !== b.id) startEdit(b.id); };
+        el.innerHTML = editing === b.id
+          ? `<h3>${b.title}</h3><p class="sub">${b.sub}</p><textarea id="ta-${b.id}" onclick="event.stopPropagation()">${contents[b.id]}</textarea>`
+          : `<h3>${b.title}</h3><p class="sub">${b.sub}</p><div class="content">${contents[b.id]}</div>`;
+        bottom.appendChild(el);
+      });
+      canvas.appendChild(bottom);
+
+      if (editing) {
+        const ta = document.getElementById("ta-" + editing);
+        if (ta) {
+          ta.focus();
+          ta.onblur = () => endEdit(editing, ta.value);
+        }
+      }
+    }
+
+    function startEdit(id) { editing = id; render(); }
+    function endEdit(id, val) { contents[id] = val; editing = null; render(); }
+    function saveCanvas() { localStorage.setItem(STORAGE_KEY, JSON.stringify(contents)); alert("Gespeichert!"); }
+    function resetCanvas() {
+      if (!confirm("Auf Standard zurücksetzen?")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      contents = {};
+      load();
+      render();
+    }
+    function exportCanvas() {
+      const data = [...BLOCKS, ...BOTTOM].map(b => ({ section: b.title, content: contents[b.id] }));
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
+      a.download = "productradar-business-model.json";
+      a.click();
+    }
+
+    load();
+    render();
+  </script>
+</body>
+</html>

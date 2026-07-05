@@ -103,9 +103,7 @@ export default function OnboardingPage() {
       <main className="max-w-2xl mx-auto px-4 py-12">
         <div className="text-center mb-8">
           <h1 className="text-3xl font-bold mb-2">Connect Your Feedback Sources</h1>
-          <p className="text-muted">
-            Choose where your customers talk about your product. CSV import available after setup.
-          </p>
+          <p className="text-sm text-muted mb-8">Customer&apos;s Voice · Feedback Intelligence</p>
         </div>
 
         <form

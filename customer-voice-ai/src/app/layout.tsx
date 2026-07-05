@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Customer Voice AI — Turn Feedback into Product Decisions",
+  title: "ProductRadar — Find users. Listen. Build what matters.",
   description:
-    "Automatically analyze App Store reviews, Reddit posts, and customer feedback. Know what to build next.",
+    "ProductRadar combines Customer's Voice and BuilderRadar — feedback intelligence and user acquisition for SaaS founders.",
 };
 
 export default function RootLayout({

@@ -9,6 +9,9 @@
   --accent: #6366f1;
   --accent-hover: #4f46e5;
   --accent-muted: #6366f11a;
+  --launch: #f97316;
+  --launch-hover: #ea580c;
+  --launch-muted: #f973161a;
   --success: #22c55e;
   --warning: #eab308;
   --danger: #ef4444;
@@ -26,6 +29,9 @@
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-accent-muted: var(--accent-muted);
+  --color-launch: var(--launch);
+  --color-launch-hover: var(--launch-hover);
+  --color-launch-muted: var(--launch-muted);
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-danger: var(--danger);

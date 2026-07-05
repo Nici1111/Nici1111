@@ -29,9 +29,15 @@ export async function GET(
   const recommendation = insights.find((i) => i.type === "recommendation")?.content;
   const stats = computeDashboardStats(feedback, clusters, recommendation);
 
+  const sourceBreakdown = feedback.reduce<Record<string, number>>((acc, item) => {
+    acc[item.source] = (acc[item.source] ?? 0) + 1;
+    return acc;
+  }, {});
+
   return NextResponse.json({
     project,
     stats,
+    sourceBreakdown,
     feedback: feedback.slice(0, 50),
     clusters,
     insights,

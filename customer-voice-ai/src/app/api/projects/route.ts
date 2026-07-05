@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { createProjectSchema } from "@/lib/types";
 import { createProject, getProjects, DEMO_USER_ID } from "@/lib/store";
-import { extractAppStoreId } from "@/lib/utils";
+import { extractAppStoreId, extractGooglePlayPackageId, normalizeTwitterHandle } from "@/lib/utils";
 import { syncProject } from "@/lib/sync";
 
 export async function GET() {
@@ -21,15 +21,20 @@ export async function POST(request: Request) {
       );
     }
 
-    const { name, website, appStoreUrl, subreddits } = parsed.data;
-    const appStoreId = appStoreUrl ? extractAppStoreId(appStoreUrl) : null;
+    const { name, website, appStoreUrl, googlePlayUrl, twitterHandle, subreddits } =
+      parsed.data;
 
     const project = await createProject({
       userId: DEMO_USER_ID,
       name,
       website: website || undefined,
       appStoreUrl: appStoreUrl || undefined,
-      appStoreId: appStoreId ?? undefined,
+      appStoreId: appStoreUrl ? extractAppStoreId(appStoreUrl) ?? undefined : undefined,
+      googlePlayUrl: googlePlayUrl || undefined,
+      googlePlayPackageId: googlePlayUrl
+        ? extractGooglePlayPackageId(googlePlayUrl) ?? undefined
+        : undefined,
+      twitterHandle: twitterHandle ? normalizeTwitterHandle(twitterHandle) : undefined,
       subreddits,
       plan: "free",
     });

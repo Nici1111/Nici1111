@@ -10,14 +10,17 @@ import {
   Loader2,
   RefreshCw,
   Sparkles,
+  Upload,
 } from "lucide-react";
 import { Header } from "@/components/Header";
-import { CategoryBadge, PriorityBadge, SentimentBadge, StatCard } from "@/components/Badges";
+import { CategoryBadge, PriorityBadge, SentimentBadge, SourceBadge, StatCard } from "@/components/Badges";
+import { CsvImportModal } from "@/components/CsvImportModal";
 import { SentimentPie, SentimentTrend, TopFeaturesChart, TopProblemsChart } from "@/components/Charts";
 import type {
   DashboardStats,
   FeedbackCluster,
   FeedbackItem,
+  FeedbackSource,
   Insight,
   Project,
   SyncJob,
@@ -27,6 +30,7 @@ import { formatRelativeDate } from "@/lib/utils";
 interface DashboardData {
   project: Project;
   stats: DashboardStats;
+  sourceBreakdown: Record<string, number>;
   feedback: FeedbackItem[];
   clusters: FeedbackCluster[];
   insights: Insight[];
@@ -44,6 +48,7 @@ export default function ProjectDashboard({
   const [syncing, setSyncing] = useState(false);
   const [weeklyReport, setWeeklyReport] = useState<string | null>(null);
   const [showReport, setShowReport] = useState(false);
+  const [showImport, setShowImport] = useState(false);
   const [loadingReport, setLoadingReport] = useState(false);
 
   useEffect(() => {
@@ -95,7 +100,7 @@ export default function ProjectDashboard({
     );
   }
 
-  const { project, stats, feedback, insights, syncJob } = data;
+  const { project, stats, feedback, insights, syncJob, sourceBreakdown = {} } = data;
   const recommendation = insights.find((i) => i.type === "recommendation");
 
   return (
@@ -119,7 +124,14 @@ export default function ProjectDashboard({
                 ` · Last sync ${formatRelativeDate(syncJob.completedAt)}`}
             </p>
           </div>
-          <div className="flex gap-2">
+          <div className="flex gap-2 flex-wrap">
+            <button
+              onClick={() => setShowImport(true)}
+              className="bg-card border border-card-border hover:border-accent/50 px-4 py-2 rounded-lg text-sm flex items-center gap-2 transition-colors"
+            >
+              <Upload className="w-4 h-4" />
+              Import CSV
+            </button>
             <button
               onClick={handleWeeklyReport}
               className="bg-card border border-card-border hover:border-accent/50 px-4 py-2 rounded-lg text-sm flex items-center gap-2 transition-colors"
@@ -150,12 +162,26 @@ export default function ProjectDashboard({
           </div>
         )}
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
           <StatCard label="Total Feedback" value={stats.totalFeedback} />
           <StatCard label="Positive" value={stats.positiveCount} color="text-positive" />
           <StatCard label="Neutral" value={stats.neutralCount} color="text-neutral" />
           <StatCard label="Negative" value={stats.negativeCount} color="text-negative" />
         </div>
+
+        {Object.keys(sourceBreakdown).length > 0 && (
+          <div className="flex flex-wrap gap-2 mb-8">
+            {Object.entries(sourceBreakdown).map(([source, count]) => (
+              <span
+                key={source}
+                className="text-sm bg-card border border-card-border rounded-full px-3 py-1 flex items-center gap-2"
+              >
+                <SourceBadge source={source as FeedbackSource} />
+                <span className="text-muted">{count}</span>
+              </span>
+            ))}
+          </div>
+        )}
 
         <div className="grid lg:grid-cols-2 gap-6 mb-8">
           <div className="bg-card border border-card-border rounded-xl p-6">
@@ -234,7 +260,7 @@ export default function ProjectDashboard({
                 >
                   <div className="flex items-start justify-between gap-4 mb-2">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-xs text-muted uppercase">{item.source.replace("_", " ")}</span>
+                      <SourceBadge source={item.source} />
                       <CategoryBadge category={item.category} />
                       <SentimentBadge sentiment={item.sentiment} />
                       {item.rating && (
@@ -297,6 +323,13 @@ export default function ProjectDashboard({
               )}
             </div>
           </div>
+        )}
+        {showImport && projectId && (
+          <CsvImportModal
+            projectId={projectId}
+            onClose={() => setShowImport(false)}
+            onImported={loadDashboard}
+          />
         )}
       </main>
     </div>

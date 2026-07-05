@@ -7,6 +7,23 @@ export function extractAppStoreId(url: string): string | null {
   return match ? match[1] : null;
 }
 
+export function extractGooglePlayPackageId(url: string): string | null {
+  const patterns = [
+    /id=([a-zA-Z][a-zA-Z0-9_]*(?:\.[a-zA-Z][a-zA-Z0-9_]*)+)/,
+    /\/details\/([a-zA-Z][a-zA-Z0-9_]*(?:\.[a-zA-Z][a-zA-Z0-9_]*)+)/,
+  ];
+  for (const pattern of patterns) {
+    const match = url.match(pattern);
+    if (match) return match[1];
+  }
+  return null;
+}
+
+export function normalizeTwitterHandle(handle: string): string {
+  const trimmed = handle.trim().replace(/^@/, "");
+  return trimmed ? `@${trimmed}` : "";
+}
+
 export function normalizeSubreddit(name: string): string {
   return name.replace(/^\/?r\//i, "").trim();
 }

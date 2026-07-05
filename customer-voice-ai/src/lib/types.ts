@@ -23,6 +23,32 @@ export const sentimentSchema = z.enum(["positive", "neutral", "negative"]);
 export type FeedbackCategory = z.infer<typeof feedbackCategorySchema>;
 export type Sentiment = z.infer<typeof sentimentSchema>;
 
+export const FEEDBACK_SOURCES = [
+  "app_store",
+  "google_play",
+  "reddit",
+  "twitter",
+  "csv",
+] as const;
+
+export type FeedbackSource = (typeof FEEDBACK_SOURCES)[number];
+
+export const SOURCE_LABELS: Record<FeedbackSource, string> = {
+  app_store: "App Store",
+  google_play: "Google Play",
+  reddit: "Reddit",
+  twitter: "X / Twitter",
+  csv: "CSV Import",
+};
+
+export const SOURCE_COLORS: Record<FeedbackSource, string> = {
+  app_store: "bg-blue-500/10 text-blue-400 border-blue-500/20",
+  google_play: "bg-green-500/10 text-green-400 border-green-500/20",
+  reddit: "bg-orange-500/10 text-orange-400 border-orange-500/20",
+  twitter: "bg-sky-500/10 text-sky-400 border-sky-500/20",
+  csv: "bg-violet-500/10 text-violet-400 border-violet-500/20",
+};
+
 export const projectSchema = z.object({
   id: z.string().uuid(),
   userId: z.string(),
@@ -30,6 +56,9 @@ export const projectSchema = z.object({
   website: z.string().optional(),
   appStoreUrl: z.string().optional(),
   appStoreId: z.string().optional(),
+  googlePlayUrl: z.string().optional(),
+  googlePlayPackageId: z.string().optional(),
+  twitterHandle: z.string().optional(),
   subreddits: z.array(z.string()).default([]),
   plan: z.enum(["free", "pro", "business"]).default("free"),
   createdAt: z.string(),
@@ -39,7 +68,7 @@ export const projectSchema = z.object({
 export const feedbackItemSchema = z.object({
   id: z.string().uuid(),
   projectId: z.string().uuid(),
-  source: z.enum(["app_store", "reddit"]),
+  source: z.enum(FEEDBACK_SOURCES),
   sourceId: z.string(),
   sourceUrl: z.string().optional(),
   author: z.string().optional(),
@@ -80,7 +109,7 @@ export const insightSchema = z.object({
 export const syncJobSchema = z.object({
   id: z.string().uuid(),
   projectId: z.string().uuid(),
-  source: z.enum(["app_store", "reddit", "all"]),
+  source: z.enum([...FEEDBACK_SOURCES, "all"]),
   status: z.enum(["pending", "running", "completed", "failed"]),
   itemsFound: z.number().default(0),
   itemsNew: z.number().default(0),
@@ -107,12 +136,23 @@ export type Insight = z.infer<typeof insightSchema>;
 export type SyncJob = z.infer<typeof syncJobSchema>;
 export type DashboardStats = z.infer<typeof dashboardStatsSchema>;
 
-export const createProjectSchema = z.object({
-  name: z.string().min(1, "Product name is required"),
-  website: z.string().url().optional().or(z.literal("")),
-  appStoreUrl: z.string().optional(),
-  subreddits: z.array(z.string()).min(1, "Add at least one subreddit"),
-});
+export const createProjectSchema = z
+  .object({
+    name: z.string().min(1, "Product name is required"),
+    website: z.string().url().optional().or(z.literal("")),
+    appStoreUrl: z.string().optional(),
+    googlePlayUrl: z.string().optional(),
+    twitterHandle: z.string().optional(),
+    subreddits: z.array(z.string()).default([]),
+  })
+  .refine(
+    (data) =>
+      !!data.appStoreUrl ||
+      !!data.googlePlayUrl ||
+      !!data.twitterHandle ||
+      data.subreddits.length > 0,
+    { message: "Add at least one feedback source (App Store, Google Play, X, or Reddit)" }
+  );
 
 export type CreateProjectInput = z.infer<typeof createProjectSchema>;
 

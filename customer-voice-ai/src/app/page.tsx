@@ -17,7 +17,7 @@ const features = [
     icon: RefreshCw,
     title: "Multi-Source Sync",
     description:
-      "Automatically pull feedback from App Store reviews and Reddit communities. More sources coming soon.",
+      "App Store, Google Play, Reddit, X/Twitter, and CSV import — all your customer feedback in one place.",
   },
   {
     icon: Brain,
@@ -123,8 +123,8 @@ export default function HomePage() {
       <section className="max-w-5xl mx-auto px-4 py-16">
         <div className="grid sm:grid-cols-3 gap-6 text-center">
           {[
-            { stat: "7", label: "Feedback categories" },
-            { stat: "2", label: "Data sources (MVP)" },
+            { stat: "5", label: "Feedback sources" },
+            { stat: "7", label: "AI categories" },
             { stat: "60s", label: "To first insight" },
           ].map((item) => (
             <div key={item.label} className="bg-card border border-card-border rounded-xl p-6">

@@ -1,5 +1,25 @@
 import { cn } from "@/lib/utils";
-import { CATEGORY_COLORS, CATEGORY_LABELS, type FeedbackCategory } from "@/lib/types";
+import {
+  CATEGORY_COLORS,
+  CATEGORY_LABELS,
+  SOURCE_COLORS,
+  SOURCE_LABELS,
+  type FeedbackCategory,
+  type FeedbackSource,
+} from "@/lib/types";
+
+export function SourceBadge({ source }: { source: FeedbackSource }) {
+  return (
+    <span
+      className={cn(
+        "text-xs px-2 py-0.5 rounded-full border uppercase tracking-wide",
+        SOURCE_COLORS[source]
+      )}
+    >
+      {SOURCE_LABELS[source]}
+    </span>
+  );
+}
 
 export function CategoryBadge({ category }: { category: FeedbackCategory }) {
   return (
